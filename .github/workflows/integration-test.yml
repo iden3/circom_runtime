@@ -14,7 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        node-version: ["18", "20", "22"]
+        # The Node.js LTS versions in which the master of snarkjs runs its tests. The mocha 10
+        # that it has does not start in Node.js 26: add it when snarkjs 0.8 is in its master
+        node-version: ["22", "24"]
 
     steps:
       - name: Checkout project
@@ -71,6 +73,12 @@ jobs:
       - name: Install browser dependencies
         working-directory: snarkjs/browser_tests
         run: npm ci
+
+      # Recent versions of npm do not run the install scripts that are not allowed explicitly,
+      # so the postinstall of puppeteer may not download the browser
+      - name: Install Chrome for puppeteer
+        working-directory: snarkjs/browser_tests
+        run: npx puppeteer browsers install chrome
 
       - name: Run browser tests
         working-directory: snarkjs/browser_tests
