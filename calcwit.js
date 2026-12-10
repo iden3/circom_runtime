@@ -27,7 +27,7 @@ import { utils } from "ffjavascript";
 const pkg = JSON.parse(fs.readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const version = pkg.version;
 
-const usage = `calcwit -w [wasm file] -i [input file JSON] -o [output file .json|.bin]
+const usage = `calcwit -w [wasm file] -i [input file JSON] -o [output file .json|.wtns|.bin]
 
 Options:
   -w, --wasm     The circuit, compiled to wasm         [default: "circuit.wasm"]
@@ -36,6 +36,9 @@ Options:
                  in .json, and in binary if not         [default: "witness.bin"]
   -h, --help     Show help
       --version  Show version number
+
+The binary output of a circuit compiled with circom 2 is a wtns file, which is
+what snarkjs reads. With a circuit of circom 1 it is the values alone.
 
 Copyright (C) 2018  0kims association
     This program comes with ABSOLUTELY NO WARRANTY;
@@ -82,13 +85,10 @@ async function run() {
         await fs.promises.writeFile(outputFileName, JSON.stringify(utils.stringifyBigInts(w), null, 1));
 
     } else {
-        const w = await wc.calculateBinWitness(input);
+        // The calculator of circom 2 gives the wtns file. The one of circom 1 only has the values
+        const w = (wc.circom_version() == 1) ? await wc.calculateBinWitness(input) : await wc.calculateWTNSBin(input);
 
-        var wstream = fs.createWriteStream(outputFileName);
-
-        wstream.write(Buffer.from(w));
-        wstream.end();
-        await new Promise(fulfill => wstream.on("finish", fulfill));
+        await fs.promises.writeFile(outputFileName, w);
     }
 
 

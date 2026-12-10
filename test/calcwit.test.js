@@ -77,6 +77,31 @@ describe("calcwit command", function () {
         );
     });
 
+    it("Writes the witness as a wtns file", async () => {
+        const res = await run("-w", wasmFile, "-i", inputFile, "-o", "witness.wtns");
+        assert.deepEqual(res, { code: 0, stdout: "", stderr: "" });
+
+        const wc = await WitnessCalculatorBuilder(fs.readFileSync(wasmFile));
+        const expected = await wc.calculateWTNSBin(JSON.parse(fs.readFileSync(inputFile, "utf8")));
+
+        const wtns = fs.readFileSync(path.join(dir, "witness.wtns"));
+        assert.equal(wtns.subarray(0, 4).toString(), "wtns");
+        assert.deepEqual(wtns, Buffer.from(expected));
+    });
+
+    it("Uses circuit.wasm, input.json and witness.bin when it gets no options", async () => {
+        fs.copyFileSync(wasmFile, path.join(dir, "circuit.wasm"));
+        fs.copyFileSync(inputFile, path.join(dir, "input.json"));
+
+        const res = await run();
+        assert.deepEqual(res, { code: 0, stdout: "", stderr: "" });
+
+        assert.deepEqual(
+            fs.readFileSync(path.join(dir, "witness.bin")),
+            fs.readFileSync(path.join(dir, "witness.wtns"))
+        );
+    });
+
     it("Fails with a message when it does not know an option", async () => {
         const res = await run("--wsam", wasmFile);
 
