@@ -276,7 +276,7 @@ class WitnessCalculatorCircom1 {
             try {
                 this.instance.exports.getSignalOffset32(pSigOffset, 0, hMSB, hLSB);
             } catch (err) {
-                throw new Error(`Signal ${k} is not an input of the circuit.`);
+                throw new Error(`Signal ${k} is not an input of the circuit.`, { cause: err });
             }
             const sigOffset = this.getInt(pSigOffset);
             const fArr = flatArray(input[k]);
@@ -465,7 +465,7 @@ class WitnessCalculatorCircom2 {
                     input_counter++;
                 } catch (err) {
                     // console.log(`After adding signal ${i} of ${k}`)
-                    throw new Error(err);
+                    throw new Error(err, { cause: err });
                 }
             }
 
