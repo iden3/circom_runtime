@@ -1,4 +1,3 @@
-/* globals WebAssembly */
 /*
 
 Copyright 2020 0KIMS association.
@@ -206,7 +205,7 @@ export default async function builder(code, options) {
         wc = new WitnessCalculatorCircom2(instance, sanityCheck);
     } else if (majorVersion === 1) {
         if (codeIsWebAssemblyInstance) {
-            throw new Error('Loading code from WebAssembly instance is not supported for circom version 1');
+            throw new Error("Loading code from WebAssembly instance is not supported for circom version 1");
         }
         wc = new WitnessCalculatorCircom1(memory, instance, sanityCheck);
     } else {
@@ -277,7 +276,7 @@ class WitnessCalculatorCircom1 {
             try {
                 this.instance.exports.getSignalOffset32(pSigOffset, 0, hMSB, hLSB);
             } catch (err) {
-                throw new Error(`Signal ${k} is not an input of the circuit.`);
+                throw new Error(`Signal ${k} is not an input of the circuit.`, { cause: err });
             }
             const sigOffset = this.getInt(pSigOffset);
             const fArr = flatArray(input[k]);
@@ -466,7 +465,7 @@ class WitnessCalculatorCircom2 {
                     input_counter++;
                 } catch (err) {
                     // console.log(`After adding signal ${i} of ${k}`)
-                    throw new Error(err);
+                    throw new Error(err, { cause: err });
                 }
             }
 

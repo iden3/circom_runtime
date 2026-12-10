@@ -11,7 +11,9 @@
   "module": "./main.js",
   "scripts": {
     "test": "mocha --exit",
-    "build": "rollup -c rollup.cjs.config.js"
+    "build": "rollup -c rollup.cjs.config.js",
+    "lint": "eslint .",
+    "pretest": "npm run lint"
   },
   "bin": {
     "calcwit": "calcwit.js"
@@ -34,14 +36,28 @@
   },
   "homepage": "https://github.com/iden3/circom_runtime#readme",
   "dependencies": {
-    "ffjavascript": "0.3.1"
+    "ffjavascript": "0.4.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "chai": "^5.1.1",
-    "eslint": "^8.17.0",
-    "fastfile": "^0.0.20",
-    "mocha": "^10.7.3",
-    "rollup": "^2.39.1",
-    "snarkjs": "^0.7.4"
+    "eslint": "^10.16.0",
+    "fastfile": "^0.0.21",
+    "globals": "^16.5.0",
+    "mocha": "^12.0.3",
+    "rollup": "^2.80.0",
+    "snarkjs": "^0.7.6"
+  },
+  "overrides": {
+    "mocha": {
+      "glob": "^15.0.3",
+      "minimatch": "^11.0.12"
+    },
+    "jsonpath": {
+      "underscore": "^1.13.8"
+    }
+  },
+  "allowScripts": {
+    "fsevents": false
   }
 }
