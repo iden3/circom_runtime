@@ -11,7 +11,8 @@
   "module": "./main.js",
   "scripts": {
     "test": "mocha --exit",
-    "build": "rollup -c rollup.cjs.config.js"
+    "build": "rollup -c rollup.cjs.config.js",
+    "lint": "eslint ."
   },
   "bin": {
     "calcwit": "calcwit.js"
@@ -37,9 +38,11 @@
     "ffjavascript": "0.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "chai": "^5.1.1",
-    "eslint": "^8.17.0",
+    "eslint": "^10.16.0",
     "fastfile": "^0.0.20",
+    "globals": "^16.5.0",
     "mocha": "^10.7.3",
     "rollup": "^2.39.1",
     "snarkjs": "^0.7.4"
