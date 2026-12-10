@@ -1,4 +1,3 @@
-/* globals WebAssembly */
 /*
 
 Copyright 2020 0KIMS association.
@@ -206,7 +205,7 @@ export default async function builder(code, options) {
         wc = new WitnessCalculatorCircom2(instance, sanityCheck);
     } else if (majorVersion === 1) {
         if (codeIsWebAssemblyInstance) {
-            throw new Error('Loading code from WebAssembly instance is not supported for circom version 1');
+            throw new Error("Loading code from WebAssembly instance is not supported for circom version 1");
         }
         wc = new WitnessCalculatorCircom1(memory, instance, sanityCheck);
     } else {
